@@ -592,6 +592,13 @@ fn expand_word(state: const ShellState&, word: const u8[:], out: u8[..128]&) {
                                 } else if def_val.len > 0 {
                                     format(out, def_val);
                                 }
+                            } else if full_param.len > 1 && full_param[0] == '#' {
+                                var val_buf: u8[..1024] = [];
+                                if get_var(state, full_param[1..], val_buf) {
+                                    format(out, val_buf.len);
+                                } else {
+                                    format(out, 0);
+                                }
                             } else {
                                 var val_buf: u8[..1024] = [];
                                 if get_var(state, full_param, val_buf) {
